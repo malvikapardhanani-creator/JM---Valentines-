@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Valentine 💖</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(to bottom right, #ffccd5, #ffe5ec);
+      text-align: center;
+      padding: 40px;
+      color: #4a0028;
+    }
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      max-width: 500px;
+      margin: auto;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+    h1 {
+      color: #d6336c;
+    }
+    button {
+      padding: 12px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 30px;
+      background: #ff4d6d;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #e63956;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="start">
+    <h1>Hey Love 💕</h1>
+    <p>Before we do this… answer a few very important questions 😌</p>
+    <button onclick="next('quiz1')">Let’s Go 💘</button>
+  </div>
+
+  <div class="card hidden" id="quiz1">
+    <h1>Question 1</h1>
+    <p>Who loves the other more? 😏</p>
+    <button onclick="next('quiz2')">Me</button>
+    <button onclick="next('quiz2')">You (but secretly me)</button>
+  </div>
+
+  <div class="card hidden" id="quiz2">
+    <h1>Question 2</h1>
+    <p>Our best memory together? 💭</p>
+    <button onclick="next('quiz3')">Food + Us ❤️</button>
+    <button onclick="next('quiz3')">Every moment tbh</button>
+  </div>
+
+  <div class="card hidden" id="quiz3">
+    <h1>Last One 😍</h1>
+    <p>If I asked you something important right now…?</p>
+    <button onclick="next('valentine')">I’d say YES</button>
+    <button onclick="next('valentine')">Obviously YES</button>
+  </div>
+
+  <div class="card hidden" id="valentine">
+    <h1>Will you be my Valentine? 💖</h1>
+    <button onclick="yes()">YES 💘</button>
+    <button onclick="no()">NO 🙈</button>
+    <p id="response"></p>
+  </div>
+
+<script>
+  function next(id) {
+    document.querySelectorAll('.card').forEach(c => c.classList.add('hidden'));
+    document.getElementById(id).classList.remove('hidden');
+  }
+
+  function yes() {
+    document.getElementById('response').innerHTML =
+      "YAYYY! 💃💖 I knew it! I love you to the moon and back 🌙✨";
+  }
+
+  function no() {
+    document.getElementById('response').innerHTML =
+      "Nice try 😏 you’re stuck with me 💕";
+  }
+</script>
+
+</body>
+</html>
